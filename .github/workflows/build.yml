@@ -1,0 +1,17 @@
+      - name: Publish WarnetLock
+        run: >
+          dotnet publish WarnetLock.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: Publish KioskGuard
+        run: >
+          dotnet publish KioskGuard/KioskGuard.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WarnetLock-win-x64
+          path: |
+            publish/WarnetLock.exe
+            publish/KioskGuard.exe
